@@ -48,6 +48,46 @@ header,footer{box-shadow:0 -8px 24px #0005}
 @media(max-width:600px){#roomTitle{top:13px;left:14px}#roomSub{top:45px;left:16px;font-size:8px}#hint{right:12px;top:14px;font-size:9px}#dialog{bottom:9px;padding:12px}#dialog p{font-size:13px}}
 
 @media(orientation:portrait){#app{grid-template-rows:38px 1fr 80px}header{font-size:9px}#roomTitle{font-size:20px}#tools button{min-width:48px;font-size:9px}.slot{min-width:45px}}
+
+/* MOBILE PLAYABILITY + PERFORMANCE HOTFIX */
+#art{animation:none!important;transform:none!important;filter:none!important;image-rendering:auto!important;will-change:auto!important}
+#scene::after{background:radial-gradient(ellipse at center,transparent 42%,rgba(0,0,0,.42) 100%);mix-blend-mode:normal;opacity:1}
+.hot{border:1px solid rgba(211,177,111,.62)!important;background:rgba(184,148,83,.075)!important;border-radius:5px;box-shadow:inset 0 0 18px rgba(211,177,111,.08),0 0 10px rgba(0,0,0,.2);min-width:46px;min-height:46px;touch-action:manipulation}
+.hot::before{content:"+";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:25px;height:25px;border:1px solid rgba(226,197,139,.9);border-radius:50%;display:grid;place-items:center;background:rgba(8,11,10,.78);color:#f0d9a7;font:20px/1 monospace;text-shadow:0 0 8px #d9b66b}
+.hot::after{opacity:1!important;bottom:3px!important;left:50%;transform:translateX(-50%);max-width:calc(100% - 8px);overflow:hidden;text-overflow:ellipsis;background:rgba(5,8,7,.92);border:1px solid rgba(193,161,103,.75);border-radius:3px;padding:5px 7px;color:#f0dfbb;font:10px/1.15 monospace;letter-spacing:.3px;white-space:nowrap;text-shadow:none;pointer-events:none}
+.hot:active{background:rgba(201,158,83,.3)!important;border-color:#f0d39b!important;box-shadow:0 0 22px rgba(226,183,103,.35)}
+.hot:active::before{content:"✓";background:#a34d36}
+#hint{max-width:44%;padding:7px 9px;background:rgba(5,8,7,.78);border:1px solid rgba(185,157,105,.38);border-radius:3px}
+#hint::before{content:"ЦЕЛИ ОСМОТРА";display:block;margin-bottom:4px;color:#e3c78e;font:bold 9px monospace;letter-spacing:1.2px}
+#dialog{backdrop-filter:none!important}
+#dialog p{overflow-wrap:anywhere}
+#tools button,.slot,#choices button,.action,#start button{touch-action:manipulation}
+@media(max-width:700px){
+ #app{grid-template-rows:36px minmax(0,1fr) 72px}
+ header{padding:0 8px;font-size:8px;letter-spacing:.8px}
+ #roomTitle{font-size:19px;top:9px;left:10px}
+ #roomSub{top:36px;left:11px;font-size:8px;letter-spacing:1px}
+ #hint{top:64px;left:10px;right:10px;max-width:none;text-align:left;font-size:10px;line-height:1.3;padding:6px 8px}
+ #hint::before{display:none}
+ .hot{min-width:50px;min-height:50px}
+ .hot::after{font-size:9px;padding:4px 5px;max-width:calc(100% - 4px)}
+ footer{padding:5px 7px;gap:5px}
+ .slot{min-width:46px;height:46px;font-size:8px}
+ #tools{gap:4px}
+ #tools button{min-width:43px;height:46px;padding:3px;font-size:8px}
+ #dialog{bottom:6px;padding:10px 12px;width:calc(100% - 16px)}
+ #dialog h3{font-size:15px}
+ #dialog p{font-size:13px;line-height:1.4}
+ #choices{gap:6px}
+ #choices button{padding:10px 9px;min-height:40px;font-size:10px}
+ #statusline{bottom:2px;font-size:8px;letter-spacing:1px}
+}
+@media(orientation:portrait) and (max-width:700px){
+ #roomTitle{top:8px}
+ #roomSub{top:34px}
+ #hint{top:57px}
+}
+
 </style></head><body><div id="app">
 <header><span>КЛИНИКА СВЯТОЙ АГНЕС</span><span id="clock">03:17 • НОЧНАЯ СМЕНА</span><span id="saveState">АВТОСОХРАНЕНИЕ</span></header>
 <main id="scene"><svg id="art" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice"></svg><div id="roomTitle">Кабинет врача</div><div id="roomSub">СЕКТОР A • ПЕРВЫЙ ЭТАЖ</div><div id="hint">ОСМОТРИТЕ ПОМЕЩЕНИЕ</div><div id="hotspots"></div><div id="dialog"><h3 id="dtitle"></h3><p id="dtext"></p><div id="choices"></div></div></main>
@@ -74,7 +114,7 @@ const rooms={
 };
 const artColors={};
 function svgScene(room){
- const common='<defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#3a403b"/><stop offset="1" stop-color="#171e1c"/></linearGradient><linearGradient id="floor" x2="0" y2="1"><stop stop-color="#242b27"/><stop offset="1" stop-color="#080c0c"/></linearGradient><radialGradient id="lamp"><stop stop-color="#d5c69a" stop-opacity=".27"/><stop offset="1" stop-color="#d5c69a" stop-opacity="0"/></radialGradient><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .13 0"/></filter><radialGradient id="vignette"><stop offset=".42" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".72"/></radialGradient><linearGradient id="coldLight" x2="1" y2="1"><stop stop-color="#c9c3a1" stop-opacity=".18"/><stop offset="1" stop-color="#8a9a8c" stop-opacity="0"/></linearGradient></defs>';
+ const common='<defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#3a403b"/><stop offset="1" stop-color="#171e1c"/></linearGradient><linearGradient id="floor" x2="0" y2="1"><stop stop-color="#242b27"/><stop offset="1" stop-color="#080c0c"/></linearGradient><radialGradient id="lamp"><stop stop-color="#d5c69a" stop-opacity=".27"/><stop offset="1" stop-color="#d5c69a" stop-opacity="0"/></radialGradient><radialGradient id="vignette"><stop offset=".42" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".72"/></radialGradient><linearGradient id="coldLight" x2="1" y2="1"><stop stop-color="#c9c3a1" stop-opacity=".18"/><stop offset="1" stop-color="#8a9a8c" stop-opacity="0"/></linearGradient></defs>';
  let body='';
  if(room==='office')body='<rect width="1000" height="430" fill="url(#wall)"/><path d="M0 430L1000 430 1000 600 0 600Z" fill="url(#floor)"/><path d="M0 430L500 330 1000 430" fill="none" stroke="#596057" stroke-width="5"/><rect x="120" y="70" width="220" height="205" fill="#111a1a" stroke="#716d59" stroke-width="9"/><path d="M230 70V275M120 170H340" stroke="#605f54" stroke-width="5"/><path d="M135 245Q190 150 230 245T325 245" fill="none" stroke="#69716d" stroke-width="3"/><rect x="385" y="305" width="360" height="25" fill="#554638"/><path d="M410 330V480M720 330V480" stroke="#3d342a" stroke-width="18"/><rect x="505" y="280" width="95" height="20" fill="#a28e68"/><rect x="535" y="250" width="45" height="30" fill="#202725" stroke="#9d8e6e" stroke-width="3"/><rect x="830" y="70" width="100" height="12" fill="#b5a67d"/><path d="M880 82V150" stroke="#a69a77" stroke-width="5"/><rect x="870" y="145" width="20" height="12" fill="#d2c7a0"/><rect x="0" y="0" width="1000" height="600" fill="url(#lamp)"/>';
  if(room==='corridor')body='<rect width="1000" height="440" fill="url(#wall)"/><path d="M0 440L350 280H650L1000 440V600H0Z" fill="url(#floor)"/><path d="M0 440L350 280M1000 440L650 280" stroke="#596057" stroke-width="6"/><path d="M350 280V0M650 280V0" stroke="#555c53" stroke-width="5"/><g fill="#202724" stroke="#8c856d" stroke-width="8"><rect x="70" y="110" width="150" height="270"/><rect x="780" y="110" width="150" height="270"/></g><g fill="#b4a47b"><rect x="400" y="30" width="200" height="12"/><rect x="455" y="170" width="90" height="8"/></g><path d="M0 460H1000" stroke="#596057" stroke-width="4"/><rect x="400" y="355" width="200" height="45" fill="#38413b" stroke="#6e705f" stroke-width="5"/><circle cx="430" cy="420" r="14" fill="#111"/><circle cx="570" cy="420" r="14" fill="#111"/>';
@@ -94,7 +134,7 @@ function svgScene(room){
   ? '<g><ellipse cx="500" cy="58" rx="250" ry="150" fill="#d7c99d" opacity=".08"/><path d="M390 35H610" stroke="#e0d3a8" stroke-opacity=".65" stroke-width="8"/><path d="M400 42H600" stroke="#f1e5c1" stroke-opacity=".28" stroke-width="20"/></g>'
   : '<g><ellipse cx="500" cy="10" rx="360" ry="220" fill="#d7c99d" opacity=".045"/><path d="M465 18H535" stroke="#c9bc96" stroke-opacity=".35" stroke-width="5"/></g>';
  body += practicalLight;
- return common+body+'<rect width="1000" height="600" fill="url(#coldLight)"/><rect width="1000" height="600" filter="url(#grain)" opacity=".48"/><rect width="1000" height="600" fill="url(#vignette)"/><path d="M0 520H1000" stroke="#b7a77c" stroke-opacity=".08" stroke-width="2"/><rect width="1000" height="600" fill="none" stroke="#070a09" stroke-width="35"/>';
+ return common+body+'<rect width="1000" height="600" fill="url(#coldLight)"/><rect width="1000" height="600" fill="url(#vignette)"/><path d="M0 520H1000" stroke="#b7a77c" stroke-opacity=".08" stroke-width="2"/><rect width="1000" height="600" fill="none" stroke="#070a09" stroke-width="35"/>';
 }
 const hotspots={
  office:{desk:()=>inspectDesk(),phone:()=>inspectPhone(),door:()=>go('corridor'),window:()=>say('Дождь не прекращается','За стеклом двор пуст. На третьем этаже горит свет, хотя этот этаж закрыт уже много лет.')},
@@ -136,7 +176,6 @@ function load(){try{let s=JSON.parse(localStorage.getItem('palataSave'));if(s)st
 let audioCtx=null;function startAudio(){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();const n=audioCtx.createBuffer(1,audioCtx.sampleRate*2,audioCtx.sampleRate);const d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*.12;const src=audioCtx.createBufferSource();src.buffer=n;src.loop=true;const filter=audioCtx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=650;const gain=audioCtx.createGain();gain.gain.value=.12;src.connect(filter).connect(gain).connect(audioCtx.destination);src.start();const osc=audioCtx.createOscillator();osc.type='sine';osc.frequency.value=48;const og=audioCtx.createGain();og.gain.value=.025;osc.connect(og).connect(audioCtx.destination);osc.start()}catch(e){}}
 function begin(){startAudio();$('start').style.display='none';if(!state.flags.intro){state.flags.intro=true;say('03:17 — Вызов','Телефон звонит ровно три раза. Главврач говорит: «Доктор, пациент из палаты 13 снова просит вас. Но вы ведь знаете, что палата пуста». Связь обрывается.',[['ОСМОТРЕТЬ КАБИНЕТ',closeDialog]])}render()}
 load();render();
-document.getElementById('scene').addEventListener('pointermove',e=>{const b=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--lx',((e.clientX-b.left)/b.width*100)+'%');e.currentTarget.style.setProperty('--ly',((e.clientY-b.top)/b.height*100)+'%')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDialog();closeOverlay();closePuzzle()}if(e.key.toLowerCase()==='j')showJournal();if(e.key.toLowerCase()==='m')showMap()});
 
 /* PALATA STORY UPDATE — playable chapter route, characters and endings */
