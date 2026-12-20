@@ -153,13 +153,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDialog();close
  function chapterCard(n,title,txt){state.chapter=n;$('ck').textContent='ДЕЛО № 013 / ГЛАВА 0'+n;$('ct').textContent=title;$('cp').textContent=txt;chapter.classList.add('show');$('cc').onclick=()=>chapter.classList.remove('show');}
  // Fix the previously inaccessible basement route: the stairs are at the nurses' station.
  rooms.nurses.hot.push(['stairs',.33,.12,.16,.48,'Лестница в подвал']);
- rooms.nurses.hot.push(['mara',.57,.10,.16,.31,'Медсестра Восс']);
+ rooms.nurses.hot.push(['mara',.51,.06,.20,.16,'Медсестра Восс']);
  hotspots.nurses.mara=()=>{if(!state.flags.mara){state.flags.mara=true;say('Медсестра Мария Восс','Женщина за стойкой долго смотрит на ваше лицо. «Элиас, послушайте меня. Сегодня вы не дежурите. Сегодня двадцать седьмая годовщина пожара. Вы просили не оставлять вас одного».',[['СПРОСИТЬ ОБ АННЕ',()=>{state.trust++;clue('mara','Медсестра Восс подтверждает: Анна была младшей сестрой Элиаса. После пожара он добровольно остался в клинике.');say('Медсестра Восс','«Анна не была пациенткой. Она пришла к вам в ту ночь. Вы закрыли дверь, чтобы удержать её от огня. Вы не знали, что замок заклинит».',[['ЗАПИСАТЬ',closeDialog]])}],['ОБВИНИТЬ СОКОЛОВА',()=>{state.stress++;clue('mara2','Восс: Соколов не был в клинике в ночь пожара. Элиас сам подписал протокол.');say('Медсестра Восс','«Соколов виноват в том, что заставил вас поверить в удобную версию. Но дверь закрыли вы».')}],['УЙТИ',closeDialog]],'mara');}else say('Медсестра Восс','«Я не прошу вас простить себя. Я прошу перестать прятаться за чужими именами».',[['ЗАПИСАТЬ',()=>{clue('mara3','Восс просит Элиаса перестать прятаться за чужими именами.');closeDialog()}],['ОТОЙТИ',closeDialog]],'mara');};
  // Separate overlapping touch targets in the ward so both objects remain usable.
  rooms.ward.hot=rooms.ward.hot.map(h=>h[0]==='patient'?['patient',.68,.13,.10,.23,'Девочка у стены']:h);
 
  rooms.corridor.hot.push(['anton',.42,.43,.18,.29,'Санитар Антон']);
- rooms.ward.hot.push(['patient',.06,.28,.23,.42,'Девочка у стены']);
+ rooms.ward.hot.push(['patient',.68,.13,.10,.23,'Девочка у стены']);
  rooms.archive.hot.push(['recorder',.38,.42,.18,.22,'Диктофон']);
  rooms.ward.hot.push(['therapyDoor',.78,.12,.18,.58,'Комната терапии']);
  rooms.therapy={name:'Комната терапии',sub:'ПОДЗЕМНЫЙ УРОВЕНЬ • СЕАНС № 13',desc:'Комната собрана из воспоминаний. Здесь не должно быть окон.',hot:[['chair',.32,.38,.32,.42,'Кресло пациента'],['glass',.68,.12,.24,.48,'Смотровое стекло'],['tape',.08,.18,.2,.35,'Катушка записи'],['exit',.02,.68,.18,.25,'Назад']]};
