@@ -221,4 +221,105 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDialog();close
  // Character portrait, chapter cards and cinematic scene presentation.
  const style=document.createElement('style');style.textContent='#dialog{width:min(760px,94%);padding:16px 20px;backdrop-filter:blur(7px);background:linear-gradient(135deg,#171d1bf7,#090d0cf7);border-color:#8b7958}#portrait{float:left;width:76px;height:96px;margin:0 14px 8px 0;border:1px solid #8d7956;background:linear-gradient(145deg,#343a34,#0a0e0d);position:relative;box-shadow:inset 0 0 25px #000}#portrait:before{content:"";position:absolute;width:38px;height:45px;left:19px;top:10px;border-radius:48%;background:linear-gradient(110deg,#c2b49a,#514a40);box-shadow:0 48px 0 12px #252d28}#portrait[data-person="ada"]:before{background:linear-gradient(110deg,#d4c9b4,#817768);box-shadow:0 48px 0 12px #333a33}#portrait[data-person="anton"]:before{background:linear-gradient(110deg,#b5a58a,#4e4b43);box-shadow:0 48px 0 12px #32352e}#portrait[data-person="sokolov"]:before{background:linear-gradient(110deg,#a99d87,#343a36);box-shadow:0 48px 0 12px #1b211f}#chapter{position:absolute;z-index:15;inset:0;display:none;place-items:center;text-align:center;background:#050807f5;padding:24px}#chapter.show{display:grid}#chapter .chapter-inner{max-width:600px;border-block:1px solid #806c4a;padding:30px 20px}#chapter small{font:10px monospace;letter-spacing:4px;color:#a78d5d}#chapter h2{font-size:clamp(30px,7vw,58px);font-weight:normal;letter-spacing:4px;color:#e1d5ba}#chapter p{font:14px/1.9 Georgia;color:#aaa38f}#chapter button{background:#282c27;border:1px solid #8c7955;padding:12px 24px;margin-top:18px;font:11px monospace;letter-spacing:2px}#statusline{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:4;font:9px monospace;letter-spacing:2px;color:#b2a27d;text-shadow:0 2px 5px #000;pointer-events:none;white-space:nowrap}';document.head.append(style);
  render();
-})();</script></body></html>
+})();
+
+/* ART DIRECTION REBUILD: illustrated rooms, readable interaction, low-cost rendering */
+(function(){
+ const defs='<defs>'+
+ '<linearGradient id="plaster" x2="0" y2="1"><stop stop-color="#50534a"/><stop offset=".48" stop-color="#353b35"/><stop offset="1" stop-color="#202722"/></linearGradient>'+
+ '<linearGradient id="deepWall" x2="0" y2="1"><stop stop-color="#343b35"/><stop offset="1" stop-color="#101614"/></linearGradient>'+
+ '<linearGradient id="wood" x2="0" y2="1"><stop stop-color="#705b42"/><stop offset=".45" stop-color="#473a2d"/><stop offset="1" stop-color="#211f1a"/></linearGradient>'+
+ '<linearGradient id="floor" x2="0" y2="1"><stop stop-color="#39413a"/><stop offset="1" stop-color="#111715"/></linearGradient>'+
+ '<linearGradient id="glass" x2="1" y2="1"><stop stop-color="#9ca99a" stop-opacity=".3"/><stop offset=".5" stop-color="#25332f" stop-opacity=".12"/><stop offset="1" stop-color="#aab09b" stop-opacity=".24"/></linearGradient>'+
+ '<radialGradient id="pool"><stop stop-color="#d5c18c" stop-opacity=".32"/><stop offset="1" stop-color="#d5c18c" stop-opacity="0"/></radialGradient>'+
+ '<radialGradient id="redPool"><stop stop-color="#7d2926" stop-opacity=".2"/><stop offset="1" stop-color="#7d2926" stop-opacity="0"/></radialGradient>'+
+ '<pattern id="wallWear" width="137" height="91" patternUnits="userSpaceOnUse"><path d="M8 17l18-3m34 30l12-2m35 29l21-4M4 82l8-2" stroke="#c0b59a" stroke-opacity=".09" stroke-width="2"/><circle cx="89" cy="12" r="1.5" fill="#d1c5a8" opacity=".12"/></pattern>'+
+ '<pattern id="tiles" width="84" height="54" patternUnits="userSpaceOnUse"><path d="M0 0H84V54H0Z" fill="none" stroke="#9a9a82" stroke-opacity=".16" stroke-width="2"/><path d="M7 8l15-2m29 36l12-2" stroke="#d0c5a6" stroke-opacity=".08" stroke-width="2"/></pattern>'+
+ '<pattern id="paper" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 5H24M0 17H24" stroke="#d6c8a8" stroke-opacity=".08"/></pattern>'+
+ '</defs>';
+ const floor='<path d="M0 420L500 335 1000 420V600H0Z" fill="url(#floor)"/><path d="M0 420L500 335 1000 420M180 600L440 340M820 600L560 340M0 500H1000" fill="none" stroke="#899080" stroke-opacity=".17" stroke-width="3"/>';
+ const wall=(fill='url(#plaster)')=>'<rect width="1000" height="435" fill="'+fill+'"/><rect width="1000" height="435" fill="url(#wallWear)"/><path d="M0 430H1000" stroke="#85816c" stroke-opacity=".5" stroke-width="7"/>';
+ function frame(room){
+  let b='';
+  if(room==='office'){
+   b=wall()+'<rect x="72" y="62" width="238" height="248" rx="3" fill="#111a19" stroke="#786f5b" stroke-width="12"/><rect x="88" y="78" width="206" height="216" fill="url(#glass)"/><path d="M191 78V294M88 185H294" stroke="#7e806f" stroke-width="7"/><path d="M94 264Q155 215 190 257T288 244" fill="none" stroke="#a0a08c" stroke-opacity=".3" stroke-width="4"/>'+
+   '<rect x="375" y="315" width="390" height="30" fill="url(#wood)" stroke="#9a8060" stroke-width="4"/><path d="M397 345V493M744 345V493" stroke="#3b3025" stroke-width="23"/><rect x="432" y="280" width="95" height="34" fill="#b9aa89" stroke="#514b3d" stroke-width="5"/><path d="M442 288l70 0m-65 9h55" stroke="#71664e" stroke-width="2"/><rect x="565" y="282" width="48" height="31" rx="3" fill="#111715" stroke="#9a8965" stroke-width="4"/><path d="M589 282v-24m-10 0h20" stroke="#a99870" stroke-width="4"/>'+
+   '<rect x="835" y="64" width="94" height="9" fill="#b8a77d"/><path d="M882 73v65" stroke="#988967" stroke-width="5"/><path d="M866 138h32l-5 25h-22z" fill="#c4b38a"/><ellipse cx="882" cy="175" rx="170" ry="140" fill="url(#pool)"/><rect x="0" y="0" width="1000" height="600" fill="url(#redPool)" opacity=".22"/>';
+  } else if(room==='corridor'){
+   b='<rect width="1000" height="600" fill="#202823"/><path d="M0 0H1000V430L650 300H350L0 430Z" fill="url(#deepWall)"/><path d="M0 0L350 300M1000 0L650 300M350 0V300M650 0V300" stroke="#7d806e" stroke-opacity=".42" stroke-width="7"/>'+floor+
+   '<g fill="#111917" stroke="#827b65" stroke-width="9"><rect x="58" y="104" width="164" height="286"/><rect x="778" y="104" width="164" height="286"/></g><g fill="#29322d" stroke="#aaa084" stroke-width="3"><rect x="75" y="122" width="130" height="250"/><rect x="795" y="122" width="130" height="250"/></g><g stroke="#7c7a68" stroke-width="4"><path d="M140 122V372M75 245H205M860 122V372M795 245H925"/></g>'+
+   '<path d="M390 42H610L590 58H410Z" fill="#8c856d"/><rect x="430" y="58" width="140" height="9" fill="#c6b58a"/><ellipse cx="500" cy="76" rx="210" ry="140" fill="url(#pool)"/>'+
+   '<rect x="400" y="355" width="200" height="70" rx="5" fill="#39443c" stroke="#8a826a" stroke-width="6"/><path d="M420 425v28m160-28v28" stroke="#111" stroke-width="13"/><circle cx="445" cy="453" r="14" fill="#080b0a"/><circle cx="555" cy="453" r="14" fill="#080b0a"/><path d="M458 367h84m-84 14h84" stroke="#a99b79" stroke-opacity=".4" stroke-width="4"/>';
+  } else if(room==='ward'){
+   b=wall('#343c35')+'<rect x="70" y="68" width="205" height="285" fill="#151c19" stroke="#77715e" stroke-width="10"/><rect x="86" y="84" width="173" height="253" fill="#222b27"/><path d="M100 110l54 50-25 45 70 52-38 56M250 100l-58 70 40 45-54 85" fill="none" stroke="#c1b49a" stroke-opacity=".45" stroke-width="5"/>'+
+   '<rect x="340" y="45" width="330" height="360" fill="#111816" stroke="#8a8068" stroke-width="13"/><rect x="357" y="62" width="296" height="326" fill="url(#glass)"/><path d="M375 83l242 280m-12-276L390 365" stroke="#c2c0a8" stroke-opacity=".13" stroke-width="5"/>'+
+   '<path d="M700 410h180v28H700z" fill="url(#wood)"/><path d="M720 438v94m140-94v94" stroke="#3b3026" stroke-width="15"/><path d="M744 410l20-44h70l22 44" fill="#4c4437" stroke="#948467" stroke-width="5"/><ellipse cx="500" cy="490" rx="380" ry="65" fill="#050807" opacity=".55"/><path d="M0 430H1000" stroke="#8e8063" stroke-opacity=".3" stroke-width="6"/>';
+  } else if(room==='nurses'){
+   b=wall()+'<rect x="95" y="282" width="675" height="42" fill="url(#wood)" stroke="#8a7353" stroke-width="5"/><path d="M130 324v180m600-180v180" stroke="#332a21" stroke-width="24"/>'+
+   '<rect x="150" y="160" width="225" height="112" fill="#151c19" stroke="#8c8066" stroke-width="7"/><rect x="165" y="175" width="195" height="82" fill="#d0c5a5"/><path d="M180 192h160m-160 17h145m-145 17h165m-165 17h120" stroke="#655f4e" stroke-width="3"/>'+
+   '<rect x="450" y="184" width="135" height="95" rx="4" fill="#111715" stroke="#89795d" stroke-width="7"/><circle cx="517" cy="230" r="34" fill="#353c35" stroke="#b09b70" stroke-width="5"/><circle cx="517" cy="230" r="9" fill="#9c8c68"/><path d="M490 230h54m-27-27v54" stroke="#7d7967" stroke-width="3"/>'+
+   '<rect x="820" y="58" width="112" height="375" fill="#171e1b" stroke="#88785b" stroke-width="9"/><path d="M876 60v370M820 180h112M820 305h112" stroke="#7e745b" stroke-width="5"/><path d="M843 95h23m-23 125h23m-23 125h23" stroke="#b3a17b" stroke-width="4"/>'+
+   '<path d="M0 435H1000" stroke="#8c816a" stroke-width="5" opacity=".4"/>';
+  } else if(room==='archive'){
+   b='<rect width="1000" height="600" fill="#1b211e"/><path d="M0 0H1000V435H0Z" fill="#30372f"/><rect width="1000" height="435" fill="url(#wallWear)"/>'+floor+
+   '<g stroke="#887a5c" stroke-width="10" fill="#121815"><rect x="45" y="44" width="270" height="390"/><rect x="365" y="44" width="270" height="390"/><rect x="685" y="44" width="270" height="390"/></g>'+
+   '<g fill="#75634a" stroke="#b09a70" stroke-width="2"><path d="M62 92h236v57H62zm0 82h236v57H62zm0 82h236v57H62zm0 82h236v25H62zM382 92h236v57H382zm0 82h236v57H382zm0 82h236v57H382zm0 82h236v25H382zM702 92h236v57H702zm0 82h236v57H702zm0 82h236v57H702zm0 82h236v25H702z"/></g>'+
+   '<g fill="#c0ae87"><rect x="84" y="101" width="10" height="38"/><rect x="165" y="187" width="10" height="38"/><rect x="245" y="270" width="10" height="38"/><rect x="412" y="101" width="10" height="38"/><rect x="505" y="187" width="10" height="38"/><rect x="580" y="270" width="10" height="38"/><rect x="735" y="101" width="10" height="38"/><rect x="820" y="187" width="10" height="38"/><rect x="900" y="270" width="10" height="38"/></g>'+
+   '<rect x="730" y="355" width="170" height="70" fill="#151b18" stroke="#9b8964" stroke-width="5"/><rect x="750" y="370" width="130" height="38" fill="#26332d"/><path d="M760 380h110m-110 12h60" stroke="#b4a37e" stroke-width="3"/>';
+  } else if(room==='therapy'){
+   b='<rect width="1000" height="600" fill="#171e1a"/><path d="M0 0L210 105V460L0 600ZM1000 0L790 105V460L1000 600Z" fill="#242c26" stroke="#82765e" stroke-width="6"/><rect x="210" y="105" width="580" height="355" fill="#090e0c" stroke="#8e8063" stroke-width="12"/><rect x="235" y="130" width="530" height="300" fill="#222c27" stroke="#494d40" stroke-width="5"/>'+
+   '<rect x="365" y="168" width="270" height="170" fill="#111815" stroke="#988768" stroke-width="8"/><rect x="380" y="183" width="240" height="140" fill="url(#glass)"/><path d="M390 193l220 120m-10-120L400 313" stroke="#d2c5a3" stroke-opacity=".14" stroke-width="4"/>'+
+   '<path d="M390 360Q500 305 610 360L640 480H360Z" fill="#544a3a" stroke="#a18b64" stroke-width="8"/><path d="M410 470l-25 78m205-78l25 78" stroke="#302b24" stroke-width="24"/><path d="M0 460L500 395 1000 460V600H0Z" fill="url(#floor)"/><ellipse cx="500" cy="520" rx="300" ry="55" fill="#050807" opacity=".6"/><ellipse cx="500" cy="265" rx="350" ry="270" fill="url(#redPool)"/>';
+  }
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice">'+defs+ b +'<rect width="1000" height="600" fill="url(#pool)" opacity=".18"/><path d="M0 0H1000V600H0Z" fill="none" stroke="#090d0c" stroke-width="28" opacity=".65"/><path d="M18 18H982V582H18Z" fill="none" stroke="#c2b18a" stroke-opacity=".08" stroke-width="2"/></svg>';
+ }
+ window.svgScene=frame;
+ const style=document.createElement('style');
+ style.textContent=`
+ #scene{background:#101613}
+ #art{filter:none!important;transform:none!important;animation:none!important;image-rendering:auto!important}
+ #scene::after{background:linear-gradient(180deg,rgba(5,8,7,.16),transparent 26%,transparent 70%,rgba(3,5,4,.42)),radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.48) 100%)!important;opacity:1!important;mix-blend-mode:normal!important}
+ .hot{border:1px solid transparent!important;background:transparent!important;box-shadow:none!important;border-radius:4px;min-width:48px;min-height:48px;touch-action:manipulation}
+ .hot::before{content:"";position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:22px;height:22px;border:2px solid #e2c98f;border-radius:50%;background:rgba(10,14,12,.86);box-shadow:0 0 0 4px rgba(211,177,111,.12),0 2px 12px #000;pointer-events:none}
+ .hot::after{content:attr(data-label);opacity:1!important;position:absolute;left:50%;bottom:2px;transform:translateX(-50%);max-width:calc(100% - 4px);padding:4px 6px;background:rgba(7,10,9,.92);border:1px solid rgba(194,167,112,.8);border-radius:3px;color:#f0dfbd;font:10px/1.15 monospace;white-space:nowrap;text-shadow:none;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+ .hot:focus-visible,.hot:active{outline:2px solid #f0d49a!important;background:rgba(221,186,117,.13)!important}
+ .hot:active::before{background:#a54a3b;box-shadow:0 0 0 6px #a54a3b44}
+ #hint{max-width:min(480px,52%);padding:8px 11px;background:rgba(7,10,9,.82);border:1px solid rgba(186,160,108,.35);color:#e1d3b1;text-align:left}
+ #hint::before{content:"ОСМОТР: НАЖМИТЕ НА МАРКЕРЫ";display:block;margin-bottom:5px;color:#d5b979;font:bold 9px monospace;letter-spacing:1px}
+ #dialog{backdrop-filter:none!important}
+ #dialog.show{pointer-events:auto}
+ #dialog h3{font-size:18px}
+ #dialog p{font-size:15px;line-height:1.55}
+ #choices button{min-height:42px;padding:10px 13px}
+ #inventory{scrollbar-width:thin}
+ .slot{min-width:68px;height:52px;line-height:1.2}
+ #tools button{min-width:62px}
+ @media(max-width:700px){
+  #hint{left:10px;right:10px;top:62px;max-width:none;font-size:10px;line-height:1.3}
+  #hint::before{font-size:8px}
+  .hot{min-width:52px;min-height:52px}
+  .hot::before{width:20px;height:20px;top:39%}
+  .hot::after{font-size:9px;padding:4px 5px}
+  #dialog{width:calc(100% - 14px);bottom:5px;padding:11px}
+  #dialog p{font-size:13px;line-height:1.42}
+  #choices button{font-size:10px;min-height:40px}
+  footer{grid-template-columns:minmax(0,1fr) auto;gap:5px;padding:5px}
+  .slot{min-width:60px;height:48px;font-size:8px}
+  #tools{gap:3px}
+  #tools button{min-width:43px;height:48px;padding:3px;font-size:8px}
+ }
+ `;
+ document.head.append(style);
+ // Block room clicks while a dialogue or full-screen card is open.
+ const oldSay=window.say;
+ window.say=function(...args){oldSay(...args);$('hotspots').style.pointerEvents='none';};
+ const oldClose=window.closeDialog;
+ window.closeDialog=function(){oldClose();$('hotspots').style.pointerEvents='auto';};
+ const oldChapterClick=$('cc').onclick;
+ $('cc').addEventListener('click',()=>{$('hotspots').style.pointerEvents='auto';});
+ // Add keyboard focus to hotspots and prevent dead taps on empty interaction slots.
+ const oldRender=window.render;
+ window.render=function(){oldRender();$('hotspots').style.pointerEvents=$('dialog').classList.contains('show')?'none':'auto';};
+ render();
+})();
+</script></body></html>
