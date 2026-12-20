@@ -321,5 +321,29 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDialog();close
  const oldRender=window.render;
  window.render=function(){oldRender();$('hotspots').style.pointerEvents=$('dialog').classList.contains('show')?'none':'auto';};
  render();
+
+/* Hotspot layout pass: no overlapping tap targets; every marker has one action. */
+(function(){
+ const positions={
+  office:{desk:[.08,.49,.29,.30],phone:[.62,.45,.12,.18],door:[.43,.08,.15,.62],window:[.77,.08,.18,.34]},
+  corridor:{board:[.04,.12,.22,.28],cart:[.38,.57,.18,.22],ward:[.77,.19,.17,.48],officeDoor:[.05,.40,.16,.38],nursesDoor:[.42,.16,.16,.27]},
+  ward:{mirror:[.35,.10,.28,.48],wall:[.05,.14,.22,.43],chair:[.62,.51,.16,.21],exit:[.03,.73,.14,.18],patient:[.68,.13,.10,.22],therapyDoor:[.83,.14,.13,.48]},
+  archive:{files:[.07,.16,.27,.48],terminal:[.69,.16,.21,.35],stairs:[.03,.74,.14,.18],recorder:[.43,.66,.17,.18]},
+  nurses:{log:[.08,.35,.25,.31],tape:[.48,.27,.18,.32],keycab:[.77,.17,.17,.48],back:[.04,.78,.13,.15],stairs:[.34,.16,.12,.40],mara:[.53,.06,.17,.14]}
+ };
+ for(const room in positions){
+  rooms[room].hot=rooms[room].hot.map(h=>positions[room][h[0]]?[h[0],...positions[room][h[0]],h[5]]:h);
+ }
+ const art=window.svgScene;
+ window.svgScene=function(room){
+  let v=art(room);
+  if(room==='corridor')v=v.replace('</svg>','<g><rect x="416" y="116" width="168" height="190" fill="#111916" stroke="#8a8068" stroke-width="8"/><rect x="430" y="130" width="140" height="160" fill="#29322c" stroke="#5f6658" stroke-width="3"/><path d="M500 130V290" stroke="#81775e" stroke-width="4"/><circle cx="487" cy="213" r="4" fill="#c3a875"/><circle cx="513" cy="213" r="4" fill="#c3a875"/><rect x="455" y="93" width="90" height="20" fill="#b9a77d"/><text x="500" y="107" text-anchor="middle" font-family="monospace" font-size="10" fill="#252820">ПОСТ</text></g></svg>');
+  return v;
+ };
+ const css=document.createElement('style');
+ css.textContent='.hot::before{top:42%;width:19px;height:19px}.hot::after{bottom:0;max-width:100%;font-size:9px}@media(max-width:700px){.hot::before{top:38%;width:18px;height:18px}.hot::after{font-size:8px;padding:4px 4px}}';
+ document.head.append(css);
+ render();
+})();
 })();
 </script></body></html>
