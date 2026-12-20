@@ -312,7 +312,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDialog();close
  document.head.append(style);
  // Block room clicks while a dialogue or full-screen card is open.
  const oldSay=window.say;
- window.say=function(...args){oldSay(...args);$('hotspots').style.pointerEvents='none';};
+ window.say=function(title,text,opts,person){if(opts==null)opts=[['ЗАКРЫТЬ',closeDialog]];oldSay(title,text,opts,person);$('hotspots').style.pointerEvents='none';};
  const oldClose=window.closeDialog;
  window.closeDialog=function(){oldClose();$('hotspots').style.pointerEvents='auto';};
  const oldChapterClick=$('cc').onclick;
