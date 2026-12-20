@@ -36,3 +36,10 @@ app/build/outputs/apk/debug/
 ## Текущее состояние
 
 Репозиторий создан. README описывает концепцию и предполагаемый процесс сборки. Исходный код игры и конфигурация Android-сборки должны быть добавлены отдельно.
+
+
+## Android build
+
+The Android project is in `app/`. Every push to `main` starts the GitHub Actions workflow `.github/workflows/android.yml`.
+
+After a successful build, open the repository's **Actions** tab, select **Build PALATA APK**, and download the artifact named **PALATA-debug-apk**. The APK is a debug build intended for installation and testing.
