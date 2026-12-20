@@ -144,7 +144,7 @@ const hotspots={
  nurses:{log:()=>inspectLog(),tape:()=>inspectTape(),keycab:()=>inspectKeyCab(),back:()=>go('corridor')}
 };
 function render(){let r=rooms[state.room];$('roomTitle').textContent=r.name;$('roomSub').textContent=r.sub;$('hint').textContent=r.desc;$('art').innerHTML=svgScene(state.room);$('hotspots').innerHTML='';r.hot.forEach(([id,x,y,w,h,label])=>{let b=document.createElement('button');b.className='hot';b.style.cssText=`left:${x*100}%;top:${y*100}%;width:${w*100}%;height:${h*100}%`;b.dataset.label=label;b.setAttribute('aria-label',label);b.onclick=()=>hotspots[state.room][id]();$('hotspots').append(b)});renderInv();save()}
-function say(title,text,opts=[['ЗАКРЫТЬ',closeDialog]]){$('dtitle').textContent=title;$('dtext').textContent=text;$('choices').innerHTML='';opts.forEach(([label,fn])=>{let b=document.createElement('button');b.textContent=label;b.onclick=fn;$('choices').append(b)});$('dialog').classList.add('show')}
+function say(title,text,opts){opts=Array.isArray(opts)&&opts.length?opts:[['ЗАКРЫТЬ',closeDialog]];$('dtitle').textContent=title;$('dtext').textContent=text;$('choices').innerHTML='';opts.forEach(([label,fn])=>{let b=document.createElement('button');b.textContent=label;b.onclick=fn;$('choices').append(b)});$('dialog').classList.add('show')}
 function closeDialog(){$('dialog').classList.remove('show')}
 function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1800)}
 function addItem(id,name,icon){if(!state.items.includes(id)){state.items.push(id);toast('ПРЕДМЕТ ДОБАВЛЕН: '+name);renderInv();save()}}
